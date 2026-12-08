@@ -8,6 +8,13 @@ a new path, never a new digest at an old one.
 
 Newest first.
 
+## 2026-12-08: v1/bom-record-1.0.schema.json, v1/submission-record-1.0.schema.json
+
+| File | sha256 |
+|---|---|
+| `v1/bom-record-1.0.schema.json` | `82e58bb7979baa3ffb106d13eee8a5d190e4d8db687db128adb5752b00027f6e` |
+| `v1/submission-record-1.0.schema.json` | `9f42ff2ec59e0f2e4bee4460651de0e1f89d590ed6b44d3318e151974c0b25fd` |
+
 ## 2026-11-20: v1/pack-1.16.schema.json, v1/evidence-context.jsonld (additive)
 
 | File | sha256 |

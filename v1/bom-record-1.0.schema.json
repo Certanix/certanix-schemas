@@ -1,0 +1,728 @@
+{
+  "$defs": {
+    "AddressCountry": {
+      "additionalProperties": false,
+      "description": "A country in a CycloneDX postal address, under the standard's own name: the\nsupplier's or the manufacturer's address. Never a country of origin.",
+      "properties": {
+        "country": {
+          "minLength": 1,
+          "title": "Country",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "supplier",
+            "manufacturer"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "country"
+      ],
+      "title": "AddressCountry",
+      "type": "object"
+    },
+    "BomProduct": {
+      "additionalProperties": false,
+      "description": "The product and version the file is about. Both required: they are the binding the\nattestation builder checks against the attestation's subject.",
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "version"
+      ],
+      "title": "BomProduct",
+      "type": "object"
+    },
+    "BomSupplier": {
+      "additionalProperties": false,
+      "description": "The legal entity that declared the file, as in its attestation's subject.",
+      "properties": {
+        "legal_name": {
+          "minLength": 1,
+          "title": "Legal Name",
+          "type": "string"
+        },
+        "registration": {
+          "$ref": "#/$defs/Registration"
+        }
+      },
+      "required": [
+        "legal_name",
+        "registration"
+      ],
+      "title": "BomSupplier",
+      "type": "object"
+    },
+    "Component": {
+      "additionalProperties": false,
+      "description": "One component, as stated in the file, with its class carried once.",
+      "properties": {
+        "address_countries": {
+          "items": {
+            "$ref": "#/$defs/AddressCountry"
+          },
+          "title": "Address Countries",
+          "type": "array"
+        },
+        "class": {
+          "enum": [
+            "declared",
+            "confirmed"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "component_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component Type"
+        },
+        "crypto": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Crypto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "export_control_documents": {
+          "items": {
+            "$ref": "#/$defs/DocumentReference"
+          },
+          "title": "Export Control Documents",
+          "type": "array"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Licence"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parties": {
+          "items": {
+            "$ref": "#/$defs/Party"
+          },
+          "title": "Parties",
+          "type": "array"
+        },
+        "ref": {
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "supplier_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supplier Name"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "ref",
+        "name",
+        "version",
+        "component_type",
+        "supplier_name",
+        "address_countries",
+        "parties",
+        "licence",
+        "export_control_documents",
+        "crypto",
+        "class"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "Crypto": {
+      "additionalProperties": false,
+      "description": "A CycloneDX 1.6 cryptographic asset, as stated (CBOM). Each value is the\nstandard's own field; null where the file does not state it.",
+      "properties": {
+        "asset_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Asset Type"
+        },
+        "curve": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Curve"
+        },
+        "key_size": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Key Size"
+        },
+        "oid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Oid"
+        },
+        "parameter_set": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parameter Set"
+        },
+        "primitive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Primitive"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Protocol"
+        },
+        "protocol_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Protocol Version"
+        },
+        "provided_to": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Provided To",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_type",
+        "primitive",
+        "parameter_set",
+        "curve",
+        "key_size",
+        "protocol",
+        "protocol_version",
+        "oid",
+        "provided_to"
+      ],
+      "title": "Crypto",
+      "type": "object"
+    },
+    "DocumentReference": {
+      "additionalProperties": false,
+      "description": "A document the file points to about export control: the reference type, its\nlocator, and its hashes where the file gives them.",
+      "properties": {
+        "hashes": {
+          "items": {
+            "$ref": "#/$defs/Hash"
+          },
+          "title": "Hashes",
+          "type": "array"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "reference_type": {
+          "minLength": 1,
+          "title": "Reference Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_type",
+        "locator",
+        "hashes"
+      ],
+      "title": "DocumentReference",
+      "type": "object"
+    },
+    "Hash": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "minLength": 1,
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "title": "Hash",
+      "type": "object"
+    },
+    "Normaliser": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "certanix bom ingest",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "Normaliser",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "description": "An SPDX agent named by ``originatedBy`` or ``suppliedBy``, as stated.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "originatedBy",
+            "suppliedBy"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "name"
+      ],
+      "title": "Party",
+      "type": "object"
+    },
+    "PreviousRecord": {
+      "additionalProperties": false,
+      "description": "The record for the previous version of the same product's file of this kind.",
+      "properties": {
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Sha256",
+          "type": "string"
+        },
+        "product_version": {
+          "minLength": 1,
+          "title": "Product Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "canonical_sha256",
+        "product_version"
+      ],
+      "title": "PreviousRecord",
+      "type": "object"
+    },
+    "Registration": {
+      "additionalProperties": false,
+      "description": "One register entry, read as one: the number, the register that holds it, and that\nregister's country. As declared by the supplier.",
+      "properties": {
+        "register_country": {
+          "pattern": "^[A-Z]{2}$",
+          "title": "Register Country",
+          "type": "string"
+        },
+        "register_name": {
+          "minLength": 1,
+          "title": "Register Name",
+          "type": "string"
+        },
+        "registration_number": {
+          "minLength": 1,
+          "title": "Registration Number",
+          "type": "string"
+        }
+      },
+      "required": [
+        "registration_number",
+        "register_name",
+        "register_country"
+      ],
+      "title": "Registration",
+      "type": "object"
+    },
+    "Signatory": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Signatory",
+      "type": "object"
+    },
+    "Signature": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "default": "ECDSA-P256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "key_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Source"
+        },
+        "signature_b64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signature B64"
+        }
+      },
+      "title": "Signature",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The supplier's file, by digest, with its format and its seal.",
+      "properties": {
+        "anchor_set_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor Set Sha256"
+        },
+        "byte_length": {
+          "minimum": 1,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "format": {
+          "enum": [
+            "spdx",
+            "cyclonedx"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "format_version": {
+          "minLength": 1,
+          "title": "Format Version",
+          "type": "string"
+        },
+        "media_type": {
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signature_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "embedded-in-pdf-not-checked",
+                "no-anchor-in-pinned-set",
+                "signature-does-not-verify"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Signature Reason"
+        },
+        "signature_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Signature Sha256"
+        },
+        "signature_status": {
+          "enum": [
+            "sealed",
+            "signed-unverified",
+            "unsigned"
+          ],
+          "title": "Signature Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "byte_length",
+        "media_type",
+        "format",
+        "format_version",
+        "signature_status",
+        "signature_reason",
+        "anchor_set_sha256",
+        "signature_sha256"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "https://schema.certanix.eu/v1/bom-record-1.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One supplier's bill of materials (artifact type `bom-record`: an SBOM, HBOM or CBOM file), normalised, with every component's class and what that class means stated in the record. The supplier's file is named by its digest and kept beside the record, not inside it. A STANDALONE signed root with its own `schema_version` line, not a field of an evidence pack, so the pack schema does not move when this one does. FROZEN: a correction is a new version. Structural validity only.",
+  "properties": {
+    "artifact_type": {
+      "const": "bom-record",
+      "default": "bom-record",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "class_means": {
+      "minLength": 1,
+      "title": "Class Means",
+      "type": "string"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "confirmed_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confirmed By"
+    },
+    "declared_by": {
+      "$ref": "#/$defs/Signatory"
+    },
+    "declared_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Declared On",
+      "type": "string"
+    },
+    "framing": {
+      "const": "A bill-of-materials record: Certanix's record of one bill of materials, as stated in the source file it names by digest, normalised to one shape. Certanix signs this record as presented. It has not verified any component, licence, address, party or document it lists, nor where any component was made, nor its export-control status. The whole record is of one class, because it comes from one file. This record is not a certificate and not a finding about any component.",
+      "title": "Framing",
+      "type": "string"
+    },
+    "generated_at": {
+      "minLength": 1,
+      "title": "Generated At",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "sbom",
+        "hbom",
+        "cbom"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "normaliser": {
+      "$ref": "#/$defs/Normaliser"
+    },
+    "previous_record": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PreviousRecord"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "product": {
+      "$ref": "#/$defs/BomProduct"
+    },
+    "product_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Product Ref"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Signature"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "supplier": {
+      "$ref": "#/$defs/BomSupplier"
+    }
+  },
+  "required": [
+    "framing",
+    "kind",
+    "class_means",
+    "source",
+    "supplier",
+    "product",
+    "product_ref",
+    "declared_by",
+    "declared_on",
+    "confirmed_by",
+    "previous_record",
+    "normaliser",
+    "components",
+    "generated_at"
+  ],
+  "title": "Certanix bill-of-materials record, schema 1.0",
+  "type": "object"
+}
