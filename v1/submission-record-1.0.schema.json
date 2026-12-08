@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "DescribedBom": {
+      "additionalProperties": false,
+      "description": "The BOM record a build attestation describes, by the digest of its signed bytes.",
+      "properties": {
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "canonical_sha256"
+      ],
+      "title": "DescribedBom",
+      "type": "object"
+    },
+    "QueueReceipt": {
+      "additionalProperties": false,
+      "description": "The queue request the submission came in, and when the queue received it.",
+      "properties": {
+        "received_at": {
+          "minLength": 1,
+          "title": "Received At",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "received_at"
+      ],
+      "title": "QueueReceipt",
+      "type": "object"
+    },
+    "RegisteredSupplier": {
+      "additionalProperties": false,
+      "description": "The supplier as the tenant's registry holds it.",
+      "properties": {
+        "legal_name": {
+          "minLength": 1,
+          "title": "Legal Name",
+          "type": "string"
+        },
+        "registration": {
+          "$ref": "#/$defs/Registration"
+        },
+        "seal_state": {
+          "enum": [
+            "no seal registered",
+            "registered",
+            "revoked"
+          ],
+          "title": "Seal State",
+          "type": "string"
+        },
+        "supplier_id": {
+          "minLength": 1,
+          "title": "Supplier Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplier_id",
+        "legal_name",
+        "registration",
+        "seal_state"
+      ],
+      "title": "RegisteredSupplier",
+      "type": "object"
+    },
+    "Registration": {
+      "additionalProperties": false,
+      "description": "One register entry, read as one: the number, the register that holds it, and that\nregister's country. As declared by the supplier.",
+      "properties": {
+        "register_country": {
+          "pattern": "^[A-Z]{2}$",
+          "title": "Register Country",
+          "type": "string"
+        },
+        "register_name": {
+          "minLength": 1,
+          "title": "Register Name",
+          "type": "string"
+        },
+        "registration_number": {
+          "minLength": 1,
+          "title": "Registration Number",
+          "type": "string"
+        }
+      },
+      "required": [
+        "registration_number",
+        "register_name",
+        "register_country"
+      ],
+      "title": "Registration",
+      "type": "object"
+    },
+    "Signatory": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Signatory",
+      "type": "object"
+    },
+    "Signature": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "default": "ECDSA-P256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "key_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Source"
+        },
+        "signature_b64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signature B64"
+        }
+      },
+      "title": "Signature",
+      "type": "object"
+    },
+    "SubmissionProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "version"
+      ],
+      "title": "SubmissionProduct",
+      "type": "object"
+    },
+    "SubmittedFile": {
+      "additionalProperties": false,
+      "description": "The supplier's file, by digest, and its seal under the registered certificate.",
+      "properties": {
+        "anchor_set_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor Set Sha256"
+        },
+        "byte_length": {
+          "minimum": 1,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "media_type": {
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signature_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "embedded-in-pdf-not-checked",
+                "no-anchor-in-pinned-set",
+                "signature-does-not-verify"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Signature Reason"
+        },
+        "signature_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Signature Sha256"
+        },
+        "signature_status": {
+          "enum": [
+            "sealed",
+            "signed-unverified",
+            "unsigned"
+          ],
+          "title": "Signature Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "byte_length",
+        "media_type",
+        "signature_status",
+        "signature_reason",
+        "anchor_set_sha256",
+        "signature_sha256"
+      ],
+      "title": "SubmittedFile",
+      "type": "object"
+    }
+  },
+  "$id": "https://schema.certanix.eu/v1/submission-record-1.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One supplier submission as Certanix received and checked it (artifact type `submission-record`: a declaration or a build attestation), with the registered supplier, the submitted file by digest and the class of the submission. A STANDALONE signed root with its own `schema_version` line, not a field of an evidence pack, so the pack schema does not move when this one does. FROZEN: a correction is a new version. Structural validity only.",
+  "properties": {
+    "artifact_type": {
+      "const": "submission-record",
+      "default": "submission-record",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "class": {
+      "enum": [
+        "declared",
+        "confirmed"
+      ],
+      "title": "Class",
+      "type": "string"
+    },
+    "class_means": {
+      "minLength": 1,
+      "title": "Class Means",
+      "type": "string"
+    },
+    "confirmed_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confirmed By"
+    },
+    "declared_by": {
+      "$ref": "#/$defs/Signatory"
+    },
+    "declared_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Declared On",
+      "type": "string"
+    },
+    "describes": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DescribedBom"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "file": {
+      "$ref": "#/$defs/SubmittedFile"
+    },
+    "framing": {
+      "const": "A submission record: Certanix's record of one document a registered supplier submitted through its signing queue, named by digest, with its seal status checked under the supplier's registered certificate when the queue received it. Certanix signs this record as presented. It has not verified anything the document states, and a seal says who signed the document, not that its content is true. This record is not a certificate and not a finding about the supplier.",
+      "title": "Framing",
+      "type": "string"
+    },
+    "generated_at": {
+      "minLength": 1,
+      "title": "Generated At",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "declaration",
+        "build-attestation"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "product": {
+      "$ref": "#/$defs/SubmissionProduct"
+    },
+    "queue": {
+      "$ref": "#/$defs/QueueReceipt"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Signature"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "supplier": {
+      "$ref": "#/$defs/RegisteredSupplier"
+    }
+  },
+  "required": [
+    "framing",
+    "kind",
+    "class",
+    "class_means",
+    "confirmed_by",
+    "supplier",
+    "product",
+    "declared_by",
+    "declared_on",
+    "file",
+    "describes",
+    "queue",
+    "generated_at"
+  ],
+  "title": "Certanix supplier submission record, schema 1.0",
+  "type": "object"
+}

@@ -58,15 +58,16 @@ from this release. Pack `1.15` is also published, because the platform emits it 
 from the `sim-sitl-ardupilot` harness; every other pack is `1.14`. Pack `1.16` is also
 published, because the platform emits it for packs that carry `campaign.purpose`; a pack
 without it keeps its version. The standalone roots `attestation-1.0`,
-`audio-replay-trace-1.0`, `delta-refusal-1.0`, `delta-report-1.0`, `embodied-trace-1.0`,
-`parameter-coverage-map-1.0` and `self-evidence-1.0` are published beside them. Packs
-`1.8`, `1.9`, `1.12` and `1.13` stayed published after the platform moved past them: each
-was published while current, and published bytes are write-once, so a superseded version
-is never withdrawn. The verifier knows 18 values (`None`, `1.0`, `1.1`, `1.2`, `1.3`,
-`1.4`, `1.5`, `1.6`, `1.7`, `1.8`, `1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `1.14`, `1.15`,
-`1.16`); the rest are not published, because writing a schema for a pack version that no
-artifact uses would be inventing a record. The device manifest has two published
-revisions: `manifest/v1/device-manifest.schema.json`, frozen, and
+`audio-replay-trace-1.0`, `bom-record-1.0`, `delta-refusal-1.0`, `delta-report-1.0`,
+`embodied-trace-1.0`, `parameter-coverage-map-1.0`, `self-evidence-1.0` and
+`submission-record-1.0` are published beside them. Packs `1.8`, `1.9`, `1.12` and `1.13`
+stayed published after the platform moved past them: each was published while current, and
+published bytes are write-once, so a superseded version is never withdrawn. The verifier
+knows 18 values (`None`, `1.0`, `1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `1.7`, `1.8`,
+`1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `1.14`, `1.15`, `1.16`); the rest are not
+published, because writing a schema for a pack version that no artifact uses would be
+inventing a record. The device manifest has two published revisions:
+`manifest/v1/device-manifest.schema.json`, frozen, and
 `manifest/v1/device-manifest-1.1.schema.json`, which adds the optional fields
 `arm_length_m`, `drive_type`, `inertia_kg_m2`, `rotor_layout`, `rotor_max_speed_rad_s`,
 `rotor_max_thrust_n`, `rotor_torque_ratio_m` and `vehicle_data`. The frozen v1 schema
@@ -94,6 +95,7 @@ and that file has not changed since the day it was published.*
 | `references/regulation-clauses.md` | https://schema.certanix.eu/references/regulation-clauses.md | `c1e12037753c158a…` |
 | `v1/attestation-1.0.schema.json` | https://schema.certanix.eu/v1/attestation-1.0.schema.json | `08e9f9b3ec7a1154…` |
 | `v1/audio-replay-trace-1.0.schema.json` | https://schema.certanix.eu/v1/audio-replay-trace-1.0.schema.json | `eee41ea62b90097f…` |
+| `v1/bom-record-1.0.schema.json` | https://schema.certanix.eu/v1/bom-record-1.0.schema.json | `82e58bb7979baa3f…` |
 | `v1/delta-refusal-1.0.schema.json` | https://schema.certanix.eu/v1/delta-refusal-1.0.schema.json | `4dcb66fdeb2006b6…` |
 | `v1/delta-report-1.0.schema.json` | https://schema.certanix.eu/v1/delta-report-1.0.schema.json | `9c7e5cf9aeb2eab3…` |
 | `v1/embodied-trace-1.0.schema.json` | https://schema.certanix.eu/v1/embodied-trace-1.0.schema.json | `0d8782076a67c849…` |
@@ -112,6 +114,7 @@ and that file has not changed since the day it was published.*
 | `v1/pack-1.9.schema.json` | https://schema.certanix.eu/v1/pack-1.9.schema.json | `65c66d992faf20b0…` |
 | `v1/parameter-coverage-map-1.0.schema.json` | https://schema.certanix.eu/v1/parameter-coverage-map-1.0.schema.json | `c1d62919040978ac…` |
 | `v1/self-evidence-1.0.schema.json` | https://schema.certanix.eu/v1/self-evidence-1.0.schema.json | `d3880e9d602ef8c4…` |
+| `v1/submission-record-1.0.schema.json` | https://schema.certanix.eu/v1/submission-record-1.0.schema.json | `9f42ff2ec59e0f2e…` |
 
 Two more files sit at the root and are hosting, not schema. `CNAME` is what makes the site
 answer on `schema.certanix.eu` (the host named in every pack's signed bytes), and it is
