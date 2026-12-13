@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "PackRef": {
+      "additionalProperties": false,
+      "description": "One input, identified by what it IS rather than by where it was found.\n\n``canonical_sha256`` is the digest of the bytes that were signed, so a delta names\nits inputs unforgeably: you can hold a pack and prove it is the one that was\ncompared, or prove it is not.",
+      "properties": {
+        "canonical_sha256": {
+          "title": "Canonical Sha256",
+          "type": "string"
+        },
+        "pack_id": {
+          "title": "Pack Id",
+          "type": "string"
+        },
+        "platform_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform Version"
+        },
+        "ran_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ran At"
+        },
+        "scenarios_executed": {
+          "minimum": 0,
+          "title": "Scenarios Executed",
+          "type": "integer"
+        },
+        "schema_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "solver_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Solver Class"
+        }
+      },
+      "required": [
+        "pack_id",
+        "canonical_sha256",
+        "scenarios_executed"
+      ],
+      "title": "PackRef",
+      "type": "object"
+    },
+    "Signature": {
+      "additionalProperties": false,
+      "description": "Pure SLH-DSA (FIPS 205), empty context, over the artifact's canonical bytes; `value` is the raw signature in standard base64 and `algorithm` repeats `signing_key.oid`, with no default.",
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "key_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Source"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "title": "Signature",
+      "type": "object"
+    },
+    "SigningKey": {
+      "additionalProperties": false,
+      "description": "The key a pack is signed under, named INSIDE the signed bytes (pack 2.0 on).\n\n``oid`` is the NIST OID of the SLH-DSA parameter set (CSOR; RFC 9909) and decides;\n``algorithm`` is its name, for readers, and the verifier refuses a pair that disagree.\n``spki_sha256`` is SHA-256 over the key's DER SubjectPublicKeyInfo, lowercase hex: the\nverifier refuses a supplied key with another fingerprint as the wrong key.",
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "SLH-DSA-SHA2-192s",
+            "SLH-DSA-SHA2-256s"
+          ],
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "oid": {
+          "enum": [
+            "2.16.840.1.101.3.4.3.22",
+            "2.16.840.1.101.3.4.3.24"
+          ],
+          "title": "Oid",
+          "type": "string"
+        },
+        "spki_sha256": {
+          "title": "Spki Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "oid",
+        "spki_sha256"
+      ],
+      "title": "SigningKey",
+      "type": "object"
+    }
+  },
+  "$id": "https://schema.certanix.eu/v2/delta-refusal-2.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A STANDALONE signed root with its own `schema_version` line, at 2.0: signed with SLH-DSA under the key it names inside the signed bytes. FROZEN once published: a correction is a new version. Structural validity only.",
+  "properties": {
+    "artifact_type": {
+      "const": "delta-refusal",
+      "default": "delta-refusal",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PackRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "candidate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PackRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "detail": {
+      "title": "Detail",
+      "type": "string"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    },
+    "mismatches": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Mismatches",
+      "type": "array"
+    },
+    "platform_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Platform Version"
+    },
+    "reason_code": {
+      "enum": [
+        "baseline-unverifiable",
+        "candidate-unverifiable",
+        "incomparable-battery"
+      ],
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "type": "string"
+    },
+    "signature": {
+      "$ref": "#/$defs/Signature"
+    },
+    "signing_key": {
+      "$ref": "#/$defs/SigningKey"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject"
+    }
+  },
+  "required": [
+    "reason_code",
+    "detail",
+    "signing_key",
+    "signature"
+  ],
+  "title": "Certanix delta refusal, schema 2.0",
+  "type": "object"
+}
