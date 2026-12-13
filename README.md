@@ -19,6 +19,7 @@ with their content unchanged: `audio-replay-trace-1.0`, `embodied-trace-1.0` and
 
 A pack at 2.0 names `https://schema.certanix.eu/v2/evidence-context.jsonld` as its JSON-LD context. That context keeps
 every term of the earlier context with the same meaning, and adds the terms of 2.0.
+The term identifiers keep the v1 namespace (`https://schema.certanix.eu/v1/evidence#`) as names, and nothing fetches them.
 
 ## Where the earlier schemas are
 
