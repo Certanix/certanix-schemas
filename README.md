@@ -13,8 +13,9 @@ EU Control and Origin Attestation, the bill-of-materials record, the supplier su
 record and the self-evidence record. A document at 2.0 is signed with SLH-DSA (FIPS 205),
 names the key it is signed with inside its signed bytes (`signing_key`: the algorithm, the
 NIST OID and the SHA-256 of the key's SubjectPublicKeyInfo), and carries the raw signature
-in `signature.value`. Two companion schemas that packs bind by sha256 are served at v2
-with their content unchanged: `audio-replay-trace-1.0` and `embodied-trace-1.0`.
+in `signature.value`. Three companion schemas that packs bind by sha256 are served at v2
+with their content unchanged: `audio-replay-trace-1.0`, `embodied-trace-1.0` and
+`parameter-coverage-map-1.0`.
 
 A pack at 2.0 names `https://schema.certanix.eu/v2/evidence-context.jsonld` as its JSON-LD context. That context keeps
 every term of the earlier context with the same meaning, and adds the terms of 2.0.
@@ -60,7 +61,8 @@ additive only: terms may be added, never removed and never redefined.
 | `v2/evidence-context.jsonld` | https://schema.certanix.eu/v2/evidence-context.jsonld | `08546f30f42a869e...` |
 | `v2/ldf-2.0.schema.json` | https://schema.certanix.eu/v2/ldf-2.0.schema.json | `494d135cd46956e2...` |
 | `v2/pack-2.0.schema.json` | https://schema.certanix.eu/v2/pack-2.0.schema.json | `adaa9cccd58e0bc6...` |
-| `v2/self-evidence-2.0.schema.json` | https://schema.certanix.eu/v2/self-evidence-2.0.schema.json | `25521e50b3a0e3b9...` |
+| `v2/parameter-coverage-map-1.0.schema.json` | https://schema.certanix.eu/v2/parameter-coverage-map-1.0.schema.json | `b88945a2442488d3...` |
+| `v2/self-evidence-2.0.schema.json` | https://schema.certanix.eu/v2/self-evidence-2.0.schema.json | `1d8ea0231e006d5f...` |
 | `v2/submission-record-2.0.schema.json` | https://schema.certanix.eu/v2/submission-record-2.0.schema.json | `ba5685a934dc0050...` |
 
 `CNAME` makes the site answer on `schema.certanix.eu`, the host named inside signed bytes.

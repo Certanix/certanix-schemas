@@ -21,7 +21,8 @@ Published (new paths, write-once from today):
 - `v2/evidence-context.jsonld` `08546f30f42a869ef010b92e4581084909d637a14184c1b4fbfb7342e7c13d31`
 - `v2/ldf-2.0.schema.json` `494d135cd46956e2f95aeb674e2299bd5e661ecc392e4cdf1fb4dbcff75bafc0`
 - `v2/pack-2.0.schema.json` `adaa9cccd58e0bc680363e3bdb06172b340571440be1f3965974e9d57896cb89`
-- `v2/self-evidence-2.0.schema.json` `25521e50b3a0e3b9276ccc03009d2da94eed9c7929291e90c66dab152587b517`
+- `v2/parameter-coverage-map-1.0.schema.json` `b88945a2442488d3c140b31ac00472b1da90f0f94346539b2e567a4efb731501`
+- `v2/self-evidence-2.0.schema.json` `1d8ea0231e006d5feb18cf6e4136bb71a00ef3af390bbc548a0b87e36ebb5f0b`
 - `v2/submission-record-2.0.schema.json` `ba5685a934dc005007d1dba24c749e41fd9821a6c74a05275e6c53ca771c7a12`
 
 Left the site today, with every byte kept in this repository at the tags

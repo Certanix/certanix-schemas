@@ -325,7 +325,7 @@
       "type": "array"
     },
     "framing": {
-      "default": "Signed evidence ABOUT the Certanix platform: its software bill of materials, its test-suite result, its byte-determinism manifest and its verification-conformance result. Every item is DECLARED (produced by a named third-party tool and content-hashed here) or ATTESTED (a test suite reporting its own run). This artifact contains NO simulation verdicts, no system-under-test, and no compliance determination. It is NOT a certification evidence pack and must not be read as one: Certanix has not certified Certanix. A separate artifact type is used so the two can never be confused by shape.",
+      "const": "Signed evidence ABOUT the Certanix platform: its software bill of materials, its test-suite result, its byte-determinism manifest and its verification-conformance result. Every item is DECLARED (produced by a named third-party tool and content-hashed here) or ATTESTED (a test suite reporting its own run). This artifact contains NO simulation verdicts, no system-under-test, and no compliance determination. It is not an evidence pack and must not be read as one: Certanix has not certified Certanix. A separate artifact type is used so the two can never be confused by shape.",
       "title": "Framing",
       "type": "string"
     },
