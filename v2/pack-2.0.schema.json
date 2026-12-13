@@ -2045,8 +2045,7 @@
   "description": "The evidence-pack shape at schemaVersion 2.0. FROZEN: this file is never edited. A correction is a new version, because packs signed against this shape must keep validating against these exact bytes. Generated from the platform's pydantic models and the OMIT_WHEN_EMPTY additive-schema contract in certanix/verify_core.py. Structural validity only: it cannot express the signature, the canonicalisation rules, or the capability gate.",
   "properties": {
     "@context": {
-      "default": "https://schema.certanix.eu/v1/evidence-context.jsonld",
-      "title": "@Context",
+      "const": "https://schema.certanix.eu/v2/evidence-context.jsonld",
       "type": "string"
     },
     "@type": {

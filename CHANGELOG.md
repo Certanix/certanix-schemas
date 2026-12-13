@@ -1,12 +1,58 @@
 # Changelog
 
-Every published file with its sha256 at publication — the **immutability ledger**, read
+Every published file with its sha256 at publication: the **immutability ledger**, read
 back by `tools/build_schemas_repo.py --check`, which refuses to rebuild any path whose
 bytes would change. A digest that moves means a file was edited, which is forbidden for
 everything but additive context terms; the correct response to needing different bytes is
 a new path, never a new digest at an old one.
 
 Newest first.
+
+## RELEASE DAY (the date is written on the day): release 1.0, the clean schema set
+
+Published (new paths, write-once from today):
+
+- `v2/attestation-2.0.schema.json` `904d7d736e7c1fd079b352943f791007830359027735c20cd40d118397a46e01`
+- `v2/audio-replay-trace-1.0.schema.json` `03474a492545a51b3f8a0416ebcd1d0a45cbe5d351c4c3c9b44be280176e7933`
+- `v2/bom-record-2.0.schema.json` `817718b2ba18f7596f439eb38ff82e82cffb40e4cdae225f0f25bf9011080fea`
+- `v2/delta-refusal-2.0.schema.json` `8be4c86dd5233b80ee125d5380ed8d2d78aa1758ef3dfed7f97c1b26fb73d7c0`
+- `v2/delta-report-2.0.schema.json` `0a63bd1f5b231e2723a5090b2e2839f8901e6586108e498340b33c89bd377bf3`
+- `v2/embodied-trace-1.0.schema.json` `12257bed016b06be1e076d3d0c9017db8bf5968ba236acc25959a00ff71098b0`
+- `v2/evidence-context.jsonld` `08546f30f42a869ef010b92e4581084909d637a14184c1b4fbfb7342e7c13d31`
+- `v2/ldf-2.0.schema.json` `494d135cd46956e2f95aeb674e2299bd5e661ecc392e4cdf1fb4dbcff75bafc0`
+- `v2/pack-2.0.schema.json` `adaa9cccd58e0bc680363e3bdb06172b340571440be1f3965974e9d57896cb89`
+- `v2/self-evidence-2.0.schema.json` `25521e50b3a0e3b9276ccc03009d2da94eed9c7929291e90c66dab152587b517`
+- `v2/submission-record-2.0.schema.json` `ba5685a934dc005007d1dba24c749e41fd9821a6c74a05275e6c53ca771c7a12`
+
+Left the site today, with every byte kept in this repository at the tags
+`v1-published-2026-09-07` and `v1-archive`, and every digest kept in the entries below:
+
+- `notes/signature-curve-p256.html`
+- `notes/signature-curve-p256.md`
+- `notes/signature-curve.html`
+- `notes/signature-curve.md`
+- `v1/attestation-1.0.schema.json`
+- `v1/audio-replay-trace-1.0.schema.json`
+- `v1/bom-record-1.0.schema.json`
+- `v1/delta-refusal-1.0.schema.json`
+- `v1/delta-report-1.0.schema.json`
+- `v1/embodied-trace-1.0.schema.json`
+- `v1/evidence-context.jsonld`
+- `v1/pack-1.10.schema.json`
+- `v1/pack-1.11.schema.json`
+- `v1/pack-1.12.schema.json`
+- `v1/pack-1.13.schema.json`
+- `v1/pack-1.14.schema.json`
+- `v1/pack-1.15.schema.json`
+- `v1/pack-1.16.schema.json`
+- `v1/pack-1.2.schema.json`
+- `v1/pack-1.6.schema.json`
+- `v1/pack-1.7.schema.json`
+- `v1/pack-1.8.schema.json`
+- `v1/pack-1.9.schema.json`
+- `v1/parameter-coverage-map-1.0.schema.json`
+- `v1/self-evidence-1.0.schema.json`
+- `v1/submission-record-1.0.schema.json`
 
 ## 2026-12-08: v1/bom-record-1.0.schema.json, v1/submission-record-1.0.schema.json
 
@@ -101,21 +147,21 @@ Newest first.
 | `v1/evidence-context.jsonld` | `05447b96fafedfadc9e5c16a96395500d01a5209bda770903b2bcdc45e69da71` |
 | `v1/pack-1.9.schema.json` | `65c66d992faf20b09656afbc9382189092c7457c0ef873d22bfbe5845fdb9397` |
 
-## 2026-09-15 — v1/pack-1.8.schema.json, v1/evidence-context.jsonld (additive)
+## 2026-09-15: v1/pack-1.8.schema.json, v1/evidence-context.jsonld (additive)
 
 | File | sha256 |
 |---|---|
 | `v1/evidence-context.jsonld` | `ba601c6f7fff74dee01c54399bba6f24c67beba157217d372c85bbe0a2340cd5` |
 | `v1/pack-1.8.schema.json` | `8225d03c0aedd6cdb850727014d97540457ca4313a3c48c7c9d4ba52cbff6b42` |
 
-## 2026-09-07 — .nojekyll, CNAME
+## 2026-09-07: .nojekyll, CNAME
 
 | File | sha256 |
 |---|---|
 | `.nojekyll` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `CNAME` | `6cb3a1ddabfe5f60f583941752d2db03274dfd61c4afe3aad313631ff7362be4` |
 
-## 2026-09-07 — first publication
+## 2026-09-07: first publication
 
 Pack schemas `1.2`, `1.6`, `1.7`; the `delta-report`, `delta-refusal` and `self-evidence`
 `1.0` roots; the evidence context at the path the signed packs name; the device-manifest
