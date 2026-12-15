@@ -8,7 +8,7 @@ a new path, never a new digest at an old one.
 
 Newest first.
 
-## RELEASE DAY (the date is written on the day): release 1.0, the clean schema set
+## 2026-12-15: release 1.0, the clean schema set
 
 Published (new paths, write-once from today):
 
