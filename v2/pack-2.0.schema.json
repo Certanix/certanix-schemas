@@ -2,7 +2,7 @@
   "$defs": {
     "AnnexIVClauseMapping": {
       "additionalProperties": false,
-      "description": "One EU AI Act Annex IV clause mapping (Regulation (EU) 2024/1689).\n\nProduced by the ``map_clause_*`` functions in\n:mod:`certanix.evidence.ai_act_mapping`. ``limitations`` states honestly\nwhat is Alpha-only and must never be empty — it is what protects the\ndocument's credibility under technical scrutiny.",
+      "description": "One EU AI Act Annex IV clause mapping (Regulation (EU) 2024/1689).\n\nProduced by the ``map_clause_*`` functions in\n:mod:`certanix.evidence.ai_act_mapping`. ``limitations`` states honestly\nwhat is Alpha-only and must never be empty: it is what protects the\ndocument's credibility under technical scrutiny.",
       "properties": {
         "clause": {
           "title": "Clause",
@@ -57,6 +57,34 @@
       "title": "Artefact",
       "type": "object"
     },
+    "BuildIdentity": {
+      "additionalProperties": false,
+      "description": "What was built and tested, when the harness builds the system under test from the\nrepository it runs in (v1.15). All three are required together.\n\n``source_commit`` is the commit the build was made from (40 hex); ``build_digest`` the\nsha256 of the binary the battery ran; ``toolchain_digest`` the digest of the image the\nbuild ran in (``sha256:<64 hex>``), so the compiler and every build module are pinned by\none value. A build outside a pinned image has no toolchain digest and is refused.",
+      "properties": {
+        "build_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Build Digest",
+          "type": "string"
+        },
+        "source_commit": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Source Commit",
+          "type": "string"
+        },
+        "toolchain_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Toolchain Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_commit",
+        "build_digest",
+        "toolchain_digest"
+      ],
+      "title": "BuildIdentity",
+      "type": "object"
+    },
     "CRAAnnexIClauseMapping": {
       "additionalProperties": false,
       "description": "One CRA Annex I clause mapping (Regulation (EU) 2024/2847; CELEX\n32024R2847). BETA fork.\n\nProduced by the ``map_part1_property`` / ``map_part2_process`` functions in\n:mod:`certanix.evidence.cra_mapping`. Mirrors :class:`AnnexIVClauseMapping`\nand adds the :class:`CRASource` ``source`` field so every clause states,\nmachine-readably, whether its evidence is Certanix-generated or an ingested\nthird-party artefact. ``limitations`` states honestly what is record-only\nversus platform-tested and must never be empty.",
@@ -100,7 +128,7 @@
     },
     "CRASource": {
       "additionalProperties": false,
-      "description": "Provenance class of the evidence backing a CRA Annex I clause mapping.\n\n``kind`` is the load-bearing honesty flag (BETA fork):\n\n* ``\"certanix-generated\"`` — the evidence is produced by the platform itself\n  (``simulation`` telemetry / verdicts, evidence-chain ``integrity``, or\n  security-relevant ``telemetry``).\n* ``\"ingested\"`` — the evidence is a THIRD-PARTY artefact (an SBOM, a CVE /\n  vulnerability scan, a configuration attestation) that Certanix only\n  content-addresses and signs. It does NOT imply Certanix ran the underlying\n  scan, build or test.\n\n``origin`` names the concrete producer within that class — for ingested\nevidence it is the third-party tool/artefact kind (``sbom``, ``cve-scan``,\n``config-attestation``), so a reader can see exactly what Certanix did and\ndid not generate.",
+      "description": "Provenance class of the evidence backing a CRA Annex I clause mapping.\n\n``kind`` is the load-bearing honesty flag (BETA fork):\n\n* ``\"certanix-generated\"``: the evidence is produced by the platform itself\n  (``simulation`` telemetry / verdicts, evidence-chain ``integrity``, or\n  security-relevant ``telemetry``).\n* ``\"ingested\"``: the evidence is a THIRD-PARTY artefact (an SBOM, a CVE /\n  vulnerability scan, a configuration attestation) that Certanix only\n  content-addresses and signs. It does NOT imply Certanix ran the underlying\n  scan, build or test.\n\n``origin`` names the concrete producer within that class: for ingested\nevidence it is the third-party tool/artefact kind (``sbom``, ``cve-scan``,\n``config-attestation``), so a reader can see exactly what Certanix did and\ndid not generate.",
       "properties": {
         "kind": {
           "enum": [
@@ -121,6 +149,38 @@
         "origin"
       ],
       "title": "CRASource",
+      "type": "object"
+    },
+    "CampaignPurpose": {
+      "additionalProperties": false,
+      "description": "What the campaign is for, in its author's own words (v1.16).\n\nDeclared with the success definition, before any scenario runs. ``statement`` is plain\ntext of at most 400 characters, with no markup (no ``<`` or ``>``) and no control\ncharacters, line breaks included. ``author`` is the organisation that wrote it (the\nproducer or the manufacturer). ``declared_at`` is the UTC time it was declared\n(``YYYY-MM-DDTHH:MM:SSZ``), as the platform recorded it at declaration.\n\n``declared_at`` and the run time are the pack's own timestamps, the signer's statement:\nan order between them is shown as theirs, never as established. The signature shows\nthat the statement has not changed since the pack was signed; it does not show when\nthe statement was written or that it is accurate. A verifier shows it as the author's\nwords, apart from its own summary, and warns when ``declared_at`` is later than the\nrun.",
+      "properties": {
+        "author": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^<>\\x00-\\x1f\\x7f]+$",
+          "title": "Author",
+          "type": "string"
+        },
+        "declared_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "title": "Declared At",
+          "type": "string"
+        },
+        "statement": {
+          "maxLength": 400,
+          "minLength": 1,
+          "pattern": "^[^<>\\x00-\\x1f\\x7f]+$",
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement",
+        "author",
+        "declared_at"
+      ],
+      "title": "CampaignPurpose",
       "type": "object"
     },
     "CampaignSummary": {
@@ -202,6 +262,17 @@
           ],
           "default": null,
           "title": "Explainability Coverage"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CampaignPurpose"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "scenario_pass_rate": {
           "anyOf": [
@@ -311,6 +382,20 @@
           },
           "title": "Easa L2 Ml",
           "type": "object"
+        },
+        "frameworks_considered_not_related": {
+          "items": {
+            "$ref": "#/$defs/FrameworkNotRelated"
+          },
+          "title": "Frameworks Considered Not Related",
+          "type": "array"
+        },
+        "regulation_clauses": {
+          "items": {
+            "$ref": "#/$defs/RegulationClause"
+          },
+          "title": "Regulation Clauses",
+          "type": "array"
         }
       },
       "title": "ComplianceMapping",
@@ -447,6 +532,36 @@
       "title": "DeclaredAirframe",
       "type": "object"
     },
+    "EmbodiedTask": {
+      "additionalProperties": false,
+      "description": "The task an embodied run attempted, and what counts as success (v1.12).\n\n``success_definition`` is the TASK'S OWN definition, quoted from its source and\ncited by ``task_id`` at ``env_revision``; Certanix does not invent one. Whether that\ndefinition is an acceptable criterion is the customer's decision, not the pack's.",
+      "properties": {
+        "env_package": {
+          "title": "Env Package",
+          "type": "string"
+        },
+        "env_revision": {
+          "title": "Env Revision",
+          "type": "string"
+        },
+        "success_definition": {
+          "title": "Success Definition",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "env_package",
+        "env_revision",
+        "success_definition"
+      ],
+      "title": "EmbodiedTask",
+      "type": "object"
+    },
     "EvidenceArtifactRef": {
       "additionalProperties": false,
       "description": "An artefact a clause mapping cites: an artefact ``type`` plus the\ncontent-addressed ``content_id`` (a CID, hash, or artefact id).",
@@ -474,9 +589,158 @@
       "title": "EvidenceArtifactRef",
       "type": "object"
     },
+    "FrameworkNotRelated": {
+      "additionalProperties": false,
+      "description": "A framework that was considered for the pack and judged NOT related (1.14), with\nthe reason. Kept apart from :class:`RegulationClause` so that a clause entry always\nstates a real limit, and \"nothing here\" is still said, and signed.",
+      "properties": {
+        "framework": {
+          "enum": [
+            "ai-act",
+            "cra",
+            "machinery-regulation",
+            "aviation-basic-regulation",
+            "uas-operations",
+            "uas-products"
+          ],
+          "title": "Framework",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework",
+        "reason"
+      ],
+      "title": "FrameworkNotRelated",
+      "type": "object"
+    },
+    "GateBand": {
+      "additionalProperties": false,
+      "description": "The vehicle-gate rule a REFUSAL applied, stated in its own signed bytes (v1.12).\n\nA 1.11 refusal states its band only by reference, to the verifier's shipped rules at\nthe commit its provenance names. A 1.12 refusal carries the band itself, so the\nrecord states the rule it applied without a second file (queued 2026-09-30). The\nverifier fails closed if the carried band differs from the band it enforces.",
+      "properties": {
+        "geometry_tolerance_rel": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry Tolerance Rel"
+        },
+        "vehicle_mass_ratio": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Vehicle Mass Ratio",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vehicle_mass_ratio"
+      ],
+      "title": "GateBand",
+      "type": "object"
+    },
+    "HarnessDeclaration": {
+      "additionalProperties": false,
+      "description": "What a NON-VEHICLE harness provided for this run (v1.12).\n\nThe capability gate reads this: every claim in the pack names the capabilities it\nneeds (:data:`certanix.harness_capabilities.CLAIM_REQUIREMENTS`), and a claim the\ndeclaration does not cover fails verification. ``capabilities`` may be a subset of\nwhat the registered class can provide, never a superset. Sorted, so the signed bytes\ndo not depend on the order a runner happened to list them.",
+      "properties": {
+        "capabilities": {
+          "items": {
+            "enum": [
+              "actuator_command",
+              "audio_replay",
+              "contact_forces",
+              "contact_pairs",
+              "estimator_state",
+              "gnss_output_injection",
+              "joint_state",
+              "joint_velocity",
+              "link_injection",
+              "object_pose",
+              "physical_interaction",
+              "rgb_camera",
+              "simulator_truth",
+              "vehicle_mode"
+            ],
+            "type": "string"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "harness_class": {
+          "enum": [
+            "sim-rigid-body-mujoco",
+            "replay-dataset-audio",
+            "sim-sitl-ardupilot"
+          ],
+          "title": "Harness Class",
+          "type": "string"
+        },
+        "pins_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pins Path"
+        },
+        "pins_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pins Sha256"
+        },
+        "provider": {
+          "enum": [
+            "mujoco",
+            "tflite",
+            "ardupilot"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "reproducibility_claim": {
+          "anyOf": [
+            {
+              "const": "not-claimed",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reproducibility Claim"
+        }
+      },
+      "required": [
+        "harness_class",
+        "provider"
+      ],
+      "title": "HarnessDeclaration",
+      "type": "object"
+    },
     "IngestedArtifact": {
       "additionalProperties": false,
-      "description": "A THIRD-PARTY security artefact ingested and signed into the pack (v1.2).\n\nNOT Certanix-generated: an SBOM (e.g. CycloneDX from syft) or a CVE scan\n(e.g. grype) produced by a standard external tool. Certanix loads it\n(:mod:`certanix.evidence.ingest`), content-hashes it through the ONE canonical\nscheme and EMBEDS the full ``document`` so the signature covers the exact\nbytes assessed — a notified body can re-hash the embedded document and confirm\nit matches ``content_hash``, both inside the signed pack.\n\n``source`` is always ``\"ingested:<tool>\"`` — the load-bearing honesty flag that\nkeeps these artefacts from ever reading as platform-generated evidence.\n``cra_clauses`` records which CRA Annex I BUILD-scope clauses the artefact\nsupports (SBOM -> ``II(1)``; CVE scan -> ``I(1)`` and ``II(3)``).",
+      "description": "A THIRD-PARTY security artefact ingested and signed into the pack (v1.2).\n\nNOT Certanix-generated: an SBOM (e.g. CycloneDX from syft) or a CVE scan\n(e.g. grype) produced by a standard external tool. Certanix loads it\n(:mod:`certanix.evidence.ingest`), content-hashes it through the ONE canonical\nscheme and EMBEDS the full ``document`` so the signature covers the exact\nbytes assessed: a notified body can re-hash the embedded document and confirm\nit matches ``content_hash``, both inside the signed pack.\n\n``source`` is always ``\"ingested:<tool>\"``: the load-bearing honesty flag that\nkeeps these artefacts from ever reading as platform-generated evidence.\n``cra_clauses`` records which CRA Annex I BUILD-scope clauses the artefact\nsupports (SBOM -> ``II(1)``; CVE scan -> ``I(1)`` and ``II(3)``).",
       "properties": {
         "artifact_type": {
           "enum": [
@@ -545,16 +809,179 @@
       "title": "IngestedArtifact",
       "type": "object"
     },
+    "Origin": {
+      "additionalProperties": false,
+      "description": "Where the pack's bytes were produced, when a customer's pipeline produced them (2.0).\n\n``kind`` is ``customer-pipeline``; ``pipeline`` is the pipeline the Certanix wrapper ran\nin, set by that wrapper; ``declared`` is what the pipeline declared about itself. Every\nvalue is declared, none is observed by Certanix. Omitted when empty: a pack without it was\nproduced on the platform.",
+      "properties": {
+        "declared": {
+          "$ref": "#/$defs/OriginDeclaration"
+        },
+        "kind": {
+          "const": "customer-pipeline",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pipeline": {
+          "enum": [
+            "github-actions",
+            "gitlab-ci"
+          ],
+          "title": "Pipeline",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "pipeline",
+        "declared"
+      ],
+      "title": "Origin",
+      "type": "object"
+    },
+    "OriginDeclaration": {
+      "additionalProperties": false,
+      "description": "What the customer's pipeline declared about itself (2.0), recorded verbatim and never\nobserved by Certanix: the same three names as the signing request's ``declared`` block.\nEach is required; a value the pipeline did not give is the literal ``\"not declared\"``.\n``runner`` is the runner as declared, with the image the step ran in appended as the\nrequest carries it (``\"<runner>, in image <digest>\"``, CI step C.34).",
+      "properties": {
+        "commit": {
+          "minLength": 1,
+          "title": "Commit",
+          "type": "string"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "runner": {
+          "minLength": 1,
+          "title": "Runner",
+          "type": "string"
+        }
+      },
+      "required": [
+        "runner",
+        "run_id",
+        "commit"
+      ],
+      "title": "OriginDeclaration",
+      "type": "object"
+    },
+    "PolicyRecord": {
+      "additionalProperties": false,
+      "description": "The policy under test (v1.12).\n\n``weights_sha256`` is the file as published at ``revision``. When the loaded weights\nwere DERIVED from it (a checkpoint-format migration), ``loaded_weights_sha256`` is\nthe sha256 of what actually ran and ``derivation`` names the step that produced it;\nboth are absent when the published file was loaded as is.",
+      "properties": {
+        "derivation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Derivation"
+        },
+        "deterministic_algorithms": {
+          "title": "Deterministic Algorithms",
+          "type": "boolean"
+        },
+        "inference_device": {
+          "title": "Inference Device",
+          "type": "string"
+        },
+        "loaded_weights_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Loaded Weights Sha256"
+        },
+        "num_threads": {
+          "title": "Num Threads",
+          "type": "integer"
+        },
+        "policy_class": {
+          "enum": [
+            "policy-learned-deterministic",
+            "classifier-learned-deterministic"
+          ],
+          "title": "Policy Class",
+          "type": "string"
+        },
+        "repo": {
+          "title": "Repo",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "weights_sha256": {
+          "title": "Weights Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_class",
+        "repo",
+        "revision",
+        "weights_sha256",
+        "inference_device",
+        "deterministic_algorithms",
+        "num_threads"
+      ],
+      "title": "PolicyRecord",
+      "type": "object"
+    },
     "Provenance": {
       "additionalProperties": false,
       "description": "The full provenance chain bound into the signature (§5.4 ``provenance``,\n§9.6: platform version, every component version, every seed, every quantum\njob id, container image hashes).",
       "properties": {
+        "build_identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "component_versions": {
           "additionalProperties": {
             "type": "string"
           },
           "title": "Component Versions",
           "type": "object"
+        },
+        "harness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HarnessDeclaration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Origin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "platform_family": {
           "anyOf": [
@@ -571,6 +998,17 @@
         "platform_version": {
           "title": "Platform Version",
           "type": "string"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "quantum_beat": {
           "anyOf": [
@@ -637,6 +1075,17 @@
           "default": null,
           "title": "Refusal Reason"
         },
+        "renderer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RendererRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "selection_solver_class": {
           "anyOf": [
             {
@@ -660,6 +1109,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SpeedFidelity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmbodiedTask"
             },
             {
               "type": "null"
@@ -698,7 +1158,7 @@
     },
     "QuantumBeat": {
       "additionalProperties": false,
-      "description": "The small-instance live quantum *beat* attached to a pack (v1.4).\n\nThe sovereign QPU (or cloud-emulator) submission that ran ALONGSIDE the\nfull-scale classical selection — never the full-scale run itself, whose\nprovenance is :attr:`Provenance.quantum_job_ids` / ``quantum_job_devices``.\nRecorded as a structured fact so the Annex-IV 2(d) narrative is derived FROM it\n(prose and schema cannot drift). ``backend`` is the quantum-execution backend\n(``\"scaleway\"`` / ``\"pasqal_cloud\"``); ``executed_at`` is when the job ran.",
+      "description": "The small-instance live quantum *beat* attached to a pack (v1.4).\n\nThe sovereign QPU (or cloud-emulator) submission that ran ALONGSIDE the\nfull-scale classical selection: never the full-scale run itself, whose\nprovenance is :attr:`Provenance.quantum_job_ids` / ``quantum_job_devices``.\nRecorded as a structured fact so the Annex-IV 2(d) narrative is derived FROM it\n(prose and schema cannot drift). ``backend`` is the quantum-execution backend\n(``\"scaleway\"`` / ``\"pasqal_cloud\"``); ``executed_at`` is when the job ran.",
       "properties": {
         "backend": {
           "title": "Backend",
@@ -804,9 +1264,156 @@
       "title": "QuantumBeat",
       "type": "object"
     },
+    "RegulationClause": {
+      "additionalProperties": false,
+      "description": "One clause a pack's evidence RELATES TO (schema 1.14), in any framework.\n\n``relation`` has exactly one value: the pack is evidence, never a conformity verdict,\nand that is written into the signed schema rather than left to prose. ``route`` says\nhow the clause can apply to this kind of system; ``not_shown`` says what the pack\ndoes not show for the clause and is never empty: a relation without its limit\noverclaims. The wording of both is the pack's own, not the schema's.",
+      "properties": {
+        "clause": {
+          "minLength": 1,
+          "title": "Clause",
+          "type": "string"
+        },
+        "clause_text_ref": {
+          "$ref": "#/$defs/ClauseTextRef"
+        },
+        "evidence_artifacts": {
+          "items": {
+            "$ref": "#/$defs/EvidenceArtifactRef"
+          },
+          "title": "Evidence Artifacts",
+          "type": "array"
+        },
+        "framework": {
+          "enum": [
+            "ai-act",
+            "cra",
+            "machinery-regulation",
+            "aviation-basic-regulation",
+            "uas-operations",
+            "uas-products"
+          ],
+          "title": "Framework",
+          "type": "string"
+        },
+        "instrument": {
+          "minLength": 1,
+          "title": "Instrument",
+          "type": "string"
+        },
+        "not_shown": {
+          "minLength": 1,
+          "title": "Not Shown",
+          "type": "string"
+        },
+        "relation": {
+          "const": "relates-to",
+          "default": "relates-to",
+          "title": "Relation",
+          "type": "string"
+        },
+        "route": {
+          "minLength": 1,
+          "title": "Route",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CRASource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "why": {
+          "minLength": 1,
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework",
+        "instrument",
+        "clause",
+        "clause_text_ref",
+        "route",
+        "why",
+        "not_shown"
+      ],
+      "title": "RegulationClause",
+      "type": "object"
+    },
+    "RendererRecord": {
+      "additionalProperties": false,
+      "description": "How the frames the policy consumed were rendered (v1.12).\n\nRendered pixels depend on the GL implementation, so a reader comparing runs needs\nthe backend and the driver strings, not just the MuJoCo version.",
+      "properties": {
+        "backend": {
+          "title": "Backend",
+          "type": "string"
+        },
+        "camera": {
+          "title": "Camera",
+          "type": "string"
+        },
+        "gl_renderer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gl Renderer"
+        },
+        "gl_vendor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gl Vendor"
+        },
+        "gl_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gl Version"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "backend",
+        "camera",
+        "width",
+        "height"
+      ],
+      "title": "RendererRecord",
+      "type": "object"
+    },
     "SHAPRecord": {
       "additionalProperties": false,
-      "description": "A per-decision SHAP explainability record (§8.6 Explainability Pipeline,\n§9.3 Annex IV clause 3 \"per-decision SHAP records\").\n\n``feature_attributions`` maps an input feature name to its SHAP value; the\nadditive explanation reconstructs the prediction as\n``base_value + sum(feature_attributions.values())``.\n\n``limitations`` defaults to :data:`SHAP_LIMITATIONS_DEFAULT` and is never\nempty — it states the provenance chain honestly so an attribution can never\nbe read as evidence that a decision was *correct*, only that a feature\n*influenced* the model's (rule-imitating) output.",
+      "description": "A per-decision SHAP explainability record (§8.6 Explainability Pipeline,\n§9.3 Annex IV clause 3 \"per-decision SHAP records\").\n\n``feature_attributions`` maps an input feature name to its SHAP value; the\nadditive explanation reconstructs the prediction as\n``base_value + sum(feature_attributions.values())``.\n\n``limitations`` defaults to :data:`SHAP_LIMITATIONS_DEFAULT` and is never\nempty: it states the provenance chain honestly so an attribution can never\nbe read as evidence that a decision was *correct*, only that a feature\n*influenced* the model's (rule-imitating) output.",
       "properties": {
         "ai_policy": {
           "anyOf": [
@@ -952,7 +1559,7 @@
       "type": "object"
     },
     "ScenarioStatus": {
-      "description": "Pass/fail outcome of a single certification scenario (§9.5 anomaly\ncatalogue, requirements-based test coverage at the scenario level).",
+      "description": "Pass/fail outcome of a single evidence scenario (§9.5 anomaly\ncatalogue, requirements-based test coverage at the scenario level).",
       "enum": [
         "passed",
         "failed",
@@ -963,10 +1570,9 @@
     },
     "Signature": {
       "additionalProperties": false,
-      "description": "Cosign signature over the canonical pack (§9.6). ECDSA-P384 via an\nHSM-backed key (YubiHSM in production, Vault PKI in staging).",
+      "description": "Pure SLH-DSA (FIPS 205), empty context, over the pack's canonical bytes; `value` is the raw signature in standard base64 and `algorithm` repeats `signing_key.oid`, with no default.",
       "properties": {
         "algorithm": {
-          "default": "ECDSA-P384",
           "title": "Algorithm",
           "type": "string"
         },
@@ -982,32 +1588,49 @@
           "default": null,
           "title": "Key Source"
         },
-        "signature_b64": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Signature B64"
-        },
-        "signer_dn": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Signer Dn"
+        "value": {
+          "title": "Value",
+          "type": "string"
         }
       },
+      "required": [
+        "algorithm",
+        "value"
+      ],
       "title": "Signature",
+      "type": "object"
+    },
+    "SigningKey": {
+      "additionalProperties": false,
+      "description": "The key a pack is signed under, named INSIDE the signed bytes (pack 2.0 on).\n\n``oid`` is the NIST OID of the SLH-DSA parameter set (CSOR; RFC 9909) and decides;\n``algorithm`` is its name, for readers, and the verifier refuses a pair that disagree.\n``spki_sha256`` is SHA-256 over the key's DER SubjectPublicKeyInfo, lowercase hex: the\nverifier refuses a supplied key with another fingerprint as the wrong key.",
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "SLH-DSA-SHA2-192s",
+            "SLH-DSA-SHA2-256s"
+          ],
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "oid": {
+          "enum": [
+            "2.16.840.1.101.3.4.3.22",
+            "2.16.840.1.101.3.4.3.24"
+          ],
+          "title": "Oid",
+          "type": "string"
+        },
+        "spki_sha256": {
+          "title": "Spki Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "oid",
+        "spki_sha256"
+      ],
+      "title": "SigningKey",
       "type": "object"
     },
     "SimulatedAirframe": {
@@ -1229,7 +1852,7 @@
     },
     "Subject": {
       "additionalProperties": false,
-      "description": "What was certified: tenant, device manifest, and the AI policy under\ntest (§5.4 ``subject`` block).",
+      "description": "What the pack is about: tenant, device manifest, and the AI policy under\ntest (§5.4 ``subject`` block).",
       "properties": {
         "ai_policy_uri": {
           "anyOf": [
@@ -1281,6 +1904,17 @@
         "declared_mass_applied": {
           "title": "Declared Mass Applied",
           "type": "boolean"
+        },
+        "gate_band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GateBand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "mass_ratio": {
           "anyOf": [
@@ -1346,7 +1980,7 @@
     },
     "Vehicle": {
       "additionalProperties": false,
-      "description": "The certified vehicle's identity, bound into the signed provenance (v1.5).\n\nA distinct additive field that BOTH vehicle classes populate — the platform\nclaim is that two packs differ in exactly this field. It is the SINGLE source\nthe Annex-IV general description reads, so prose and schema cannot drift.\n``frame_type`` is the raw manifest value (``\"quadruped\"`` / ``\"vtol\"`` / …), the\nsigned source of truth; ``vehicle_class`` is the coarse ``\"aerial\"`` / ``\"ground\"``\nfrom the FIXED manifest-layer mapping (never UI render logic);\n``manifest_hash`` is the SHA-256 of the canonical manifest; ``source`` is\n``\"ingested\"`` (customer-declared).",
+      "description": "The vehicle's identity, bound into the signed provenance (v1.5).\n\nA distinct additive field that BOTH vehicle classes populate: the platform\nclaim is that two packs differ in exactly this field. It is the SINGLE source\nthe Annex-IV general description reads, so prose and schema cannot drift.\n``frame_type`` is the raw manifest value (``\"quadruped\"`` / ``\"vtol\"`` / …), the\nsigned source of truth; ``vehicle_class`` is the coarse ``\"aerial\"`` / ``\"ground\"``\nfrom the FIXED manifest-layer mapping (never UI render logic);\n``manifest_hash`` is the SHA-256 of the canonical manifest; ``source`` is\n``\"ingested\"`` (customer-declared).",
       "properties": {
         "frame_type": {
           "title": "Frame Type",
@@ -1405,14 +2039,13 @@
       "type": "object"
     }
   },
-  "$id": "https://schema.certanix.eu/v1/pack-1.11.schema.json",
+  "$id": "https://schema.certanix.eu/v2/pack-2.0.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "The evidence-pack shape at schemaVersion 1.11. FROZEN: this file is never edited. A correction is a new version, because packs signed against this shape must keep validating against these exact bytes. Generated from the platform's pydantic models and the OMIT_WHEN_EMPTY additive-schema contract in certanix/verify_core.py. Structural validity only: it cannot express the signature, the canonicalisation rules, or the capability gate.",
+  "description": "The evidence-pack shape at schemaVersion 2.0. FROZEN: this file is never edited. A correction is a new version, because packs signed against this shape must keep validating against these exact bytes. Generated from the platform's pydantic models and the OMIT_WHEN_EMPTY additive-schema contract in certanix/verify_core.py. Structural validity only: it cannot express the signature, the canonicalisation rules, or the capability gate.",
   "properties": {
     "@context": {
-      "default": "https://schema.certanix.eu/v1/evidence-context.jsonld",
-      "title": "@Context",
+      "const": "https://schema.certanix.eu/v2/evidence-context.jsonld",
       "type": "string"
     },
     "@type": {
@@ -1463,7 +2096,7 @@
       "type": "array"
     },
     "schemaVersion": {
-      "const": "1.11",
+      "const": "2.0",
       "type": "string"
     },
     "shap_records": {
@@ -1474,15 +2107,10 @@
       "type": "array"
     },
     "signature": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Signature"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
+      "$ref": "#/$defs/Signature"
+    },
+    "signing_key": {
+      "$ref": "#/$defs/SigningKey"
     },
     "subject": {
       "$ref": "#/$defs/Subject"
@@ -1491,8 +2119,10 @@
   "required": [
     "id",
     "subject",
-    "campaign"
+    "campaign",
+    "signing_key",
+    "signature"
   ],
-  "title": "Certanix evidence pack, schema 1.11",
+  "title": "Certanix evidence pack, schema 2.0",
   "type": "object"
 }

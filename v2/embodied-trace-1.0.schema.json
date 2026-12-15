@@ -379,7 +379,7 @@
       "type": "object"
     }
   },
-  "$id": "https://schema.certanix.eu/v1/embodied-trace-1.0.schema.json",
+  "$id": "https://schema.certanix.eu/v2/embodied-trace-1.0.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "The trace companion of an embodied pack (artefact type `embodied-trace`): a `certanix-embodied-trace-bundle/1` file holding every episode as a `certanix-embodied-trace/1` record. Arrays are exact bytes (base64, dtype with byte order, shape), never rounded floats. Fields marked WP2 are optional and appear only when a scenario changed something. A COMPANION file, bound into a pack by its sha256, not a pack field: the pack schema does not move when this one does. FROZEN: a correction is a new version. Structural validity only.",

@@ -1,129 +1,74 @@
 # certanix-schemas
 
-**This repository is the canonical host for `https://schema.certanix.eu/`.** It is not a mirror and not a
-copy: GitHub Pages serves this tree from `main` at the repository root, so a file at
-`v1/evidence-context.jsonld` here *is* the URL `https://schema.certanix.eu/v1/evidence-context.jsonld`, and nothing else
-decides that mapping. Moving, renaming or Jekyll-processing a file here changes what a
-published URI returns.
+**This repository is the canonical host for `https://schema.certanix.eu/`.** GitHub Pages serves this tree from
+`main` at the repository root, so a file at `v2/evidence-context.jsonld` here *is* the URL
+`https://schema.certanix.eu/v2/evidence-context.jsonld`. The content is **generated**, never hand-written:
+`tools/build_schemas_repo.py` in `certanix-beta` emits it from the platform's own models.
 
-The content is **generated**, never hand-written: `tools/build_schemas_repo.py` in
-`certanix-beta` emits it from the platform's own pydantic models and from the
-`OMIT_WHEN_EMPTY` additive-schema contract in `certanix/verify_core.py`. `--check` fails a
-stale build, and *refuses* on any change to bytes that are already published.
+## One schema per signed type, at schema 2.0
+
+From release 1.0, every Certanix signed type has one schema, at `v2/<type>-2.0.schema.json`:
+the evidence pack, the Liability Defence File, the delta report and the delta refusal, the
+EU Control and Origin Attestation, the bill-of-materials record, the supplier submission
+record and the self-evidence record. A document at 2.0 is signed with SLH-DSA (FIPS 205),
+names the key it is signed with inside its signed bytes (`signing_key`: the algorithm, the
+NIST OID and the SHA-256 of the key's SubjectPublicKeyInfo), and carries the raw signature
+in `signature.value`. Three companion schemas that packs bind by sha256 are served at v2
+with their content unchanged: `audio-replay-trace-1.0`, `embodied-trace-1.0` and
+`parameter-coverage-map-1.0`.
+
+A pack at 2.0 names `https://schema.certanix.eu/v2/evidence-context.jsonld` as its JSON-LD context. That context keeps
+every term of the earlier context with the same meaning, and adds the terms of 2.0.
+The term identifiers keep the v1 namespace (`https://schema.certanix.eu/v1/evidence#`) as names, and nothing fetches them.
+
+## Where the earlier schemas are
+
+Until release 1.0 this site served the `v1/` tree, and this README said those files would
+stay served. At release 1.0 the `v1/` tree and the notes on it left the site. Every byte
+of them remains in this repository: at the tag `v1-published-2026-09-07`, at the tag
+`v1-archive` (the tree as it stood on the day it left), and in the digests of
+[CHANGELOG.md](CHANGELOG.md), which keeps every earlier entry unchanged. Earlier Certanix
+demonstrations were signed with ECDSA P-256 against those schemas; certanix-verify releases
+before 1.0.0 verify them and remain on PyPI.
 
 ## Offline verification does not fetch anything from here
 
-**A Certanix pack verifies locally, with no network, and this repository is not on the
-trust path.** The `@context` URI inside a pack is a *vocabulary lookup* for JSON-LD
-consumers; it is not dereferenced when a signature is checked. `certanix-verify`, the
-specimen `verify.py`, and the platform's own verifier all recompute the pack's canonical
-bytes and check the signature against a public key. None of them opens a socket.
+**A Certanix document verifies locally, with no network, and this repository is not on the
+trust path.** The `@context` URI inside a pack is a vocabulary for JSON-LD readers; no
+verifier dereferences it when a signature is checked. A dead or unreachable link here means
+a vocabulary could not be fetched, not that a signature failed.
 
-So: **a dead or unreachable link here does not mean a pack failed to verify.** It means a
-vocabulary could not be fetched. Those are different failures and only one of them is
-about trust. This host being up is a convenience for readers, never a dependency of the
-proof.
+## Published paths are write-once
 
-## Versions are immutable, and the `/vN` scheme is how change happens
-
-Every published path is **write-once**. `v1/` holds the vocabulary and the schema shapes
-as published; those bytes never change again. A correction is therefore not an edit: it
-is a **new path**, a new `pack-1.17`, or a whole new `v2/` prefix minted alongside, with
-`v1/` left standing forever. That is the same sign-forward rule the evidence itself
-follows: you do not amend a signed record, you sign a superseding one and keep both.
-
-The reason is not tidiness. A pack signed today carries `https://schema.certanix.eu/v1/evidence-context.jsonld` *inside
-its signed bytes*, and that string can never be changed for that pack. Edit the file at
-that URL and every pack ever signed silently acquires a different vocabulary, with no
-signature anywhere going invalid to announce it. Publication moves to meet the signed
-bytes; the signed bytes never move.
-
-The single exception is `v1/evidence-context.jsonld`, which is **additive only**: terms may be added,
-never removed and never redefined. A term absent from a context is dropped from the
-expanded graph and a term added later is simply available, so an addition cannot change
-what an older pack means. The generator verifies this term by term against the published
-file rather than trusting it, and refuses a removal or a redefinition.
-
-Enforcement, so this is a mechanism and not a promise: the digests below are the ledger,
-`--check` compares both the served tree and a fresh build against them, and `main` is
-protected against force-push and deletion so history cannot be rewritten underneath a
-published digest.
-
-## What is published, and what is deliberately not
-
-Pack schema versions `1.2`, `1.6`, `1.7`, `1.11` and `1.14` are the versions current
-signed artifacts reference; `1.10` is referenced only by superseded signed artifacts,
-which stay published and still verify. Pack `1.14` is also the version the platform emits
-from this release. Pack `1.15` is also published, because the platform emits it for packs
-from the `sim-sitl-ardupilot` harness; every other pack is `1.14`. Pack `1.16` is also
-published, because the platform emits it for packs that carry `campaign.purpose`; a pack
-without it keeps its version. The standalone roots `attestation-1.0`,
-`audio-replay-trace-1.0`, `bom-record-1.0`, `delta-refusal-1.0`, `delta-report-1.0`,
-`embodied-trace-1.0`, `parameter-coverage-map-1.0`, `self-evidence-1.0` and
-`submission-record-1.0` are published beside them. Packs `1.8`, `1.9`, `1.12` and `1.13`
-stayed published after the platform moved past them: each was published while current, and
-published bytes are write-once, so a superseded version is never withdrawn. The verifier
-knows 18 values (`None`, `1.0`, `1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `1.7`, `1.8`,
-`1.9`, `1.10`, `1.11`, `1.12`, `1.13`, `1.14`, `1.15`, `1.16`); the rest are not
-published, because writing a schema for a pack version that no artifact uses would be
-inventing a record. The device manifest has two published revisions:
-`manifest/v1/device-manifest.schema.json`, frozen, and
-`manifest/v1/device-manifest-1.1.schema.json`, which adds the optional fields
-`arm_length_m`, `drive_type`, `inertia_kg_m2`, `rotor_layout`, `rotor_max_speed_rad_s`,
-`rotor_max_thrust_n`, `rotor_torque_ratio_m` and `vehicle_data`. The frozen v1 schema
-still validates every manifest that declares none of them, and rejects one that does,
-since its layers are closed. The six rotorcraft fields (`arm_length_m`, `inertia_kg_m2`,
-`rotor_layout`, `rotor_max_speed_rad_s`, `rotor_max_thrust_n`, `rotor_torque_ratio_m`) are
-accepted and recorded; the simulation does not use them until the parametric airframe is
-released, and each pack's `twin_fidelity` record states what was simulated.
-
-This is also the schema-migration answer in the form a certification body asks for it:
-*the pack you accepted last year still validates, here is the schema it validates against,
-and that file has not changed since the day it was published.*
+Once a file is published at a path in `v2/`, its bytes never change. A correction is a new
+path, never a new digest at an old one. The one exception is `v2/evidence-context.jsonld`, which is
+additive only: terms may be added, never removed and never redefined.
 
 ## What is served
 
 | File | URL | sha256 |
 |---|---|---|
-| `manifest/v1/device-manifest-1.1.schema.json` | https://schema.certanix.eu/manifest/v1/device-manifest-1.1.schema.json | `c198fd743c6368bb…` |
-| `manifest/v1/device-manifest.schema.json` | https://schema.certanix.eu/manifest/v1/device-manifest.schema.json | `93ffd1da02a9d917…` |
-| `notes/signature-curve-p256.html` | https://schema.certanix.eu/notes/signature-curve-p256.html | `48d537c42d119005…` |
-| `notes/signature-curve-p256.md` | https://schema.certanix.eu/notes/signature-curve-p256.md | `19c52e8cdcbd3a41…` |
-| `notes/signature-curve.html` | https://schema.certanix.eu/notes/signature-curve.html | `8ab0505b37416248…` |
-| `notes/signature-curve.md` | https://schema.certanix.eu/notes/signature-curve.md | `dbd1b1431ea47dcd…` |
-| `references/regulation-clauses.html` | https://schema.certanix.eu/references/regulation-clauses.html | `3ba62f7c6cb812ee…` |
-| `references/regulation-clauses.md` | https://schema.certanix.eu/references/regulation-clauses.md | `c1e12037753c158a…` |
-| `v1/attestation-1.0.schema.json` | https://schema.certanix.eu/v1/attestation-1.0.schema.json | `08e9f9b3ec7a1154…` |
-| `v1/audio-replay-trace-1.0.schema.json` | https://schema.certanix.eu/v1/audio-replay-trace-1.0.schema.json | `eee41ea62b90097f…` |
-| `v1/bom-record-1.0.schema.json` | https://schema.certanix.eu/v1/bom-record-1.0.schema.json | `82e58bb7979baa3f…` |
-| `v1/delta-refusal-1.0.schema.json` | https://schema.certanix.eu/v1/delta-refusal-1.0.schema.json | `4dcb66fdeb2006b6…` |
-| `v1/delta-report-1.0.schema.json` | https://schema.certanix.eu/v1/delta-report-1.0.schema.json | `9c7e5cf9aeb2eab3…` |
-| `v1/embodied-trace-1.0.schema.json` | https://schema.certanix.eu/v1/embodied-trace-1.0.schema.json | `0d8782076a67c849…` |
-| `v1/evidence-context.jsonld` | https://schema.certanix.eu/v1/evidence-context.jsonld | `f945da28720fe145…` |
-| `v1/pack-1.10.schema.json` | https://schema.certanix.eu/v1/pack-1.10.schema.json | `047957f25548ea52…` |
-| `v1/pack-1.11.schema.json` | https://schema.certanix.eu/v1/pack-1.11.schema.json | `6f5a6343d6449607…` |
-| `v1/pack-1.12.schema.json` | https://schema.certanix.eu/v1/pack-1.12.schema.json | `06ef89887becb818…` |
-| `v1/pack-1.13.schema.json` | https://schema.certanix.eu/v1/pack-1.13.schema.json | `798f7bd852457400…` |
-| `v1/pack-1.14.schema.json` | https://schema.certanix.eu/v1/pack-1.14.schema.json | `2fe4ffe6e2a6a3c3…` |
-| `v1/pack-1.15.schema.json` | https://schema.certanix.eu/v1/pack-1.15.schema.json | `8ef310c7b29fc53c…` |
-| `v1/pack-1.16.schema.json` | https://schema.certanix.eu/v1/pack-1.16.schema.json | `e4667ada1623492b…` |
-| `v1/pack-1.2.schema.json` | https://schema.certanix.eu/v1/pack-1.2.schema.json | `b02315b9047eacd0…` |
-| `v1/pack-1.6.schema.json` | https://schema.certanix.eu/v1/pack-1.6.schema.json | `1fe2a64165dc70c2…` |
-| `v1/pack-1.7.schema.json` | https://schema.certanix.eu/v1/pack-1.7.schema.json | `02a027e3f9b876f6…` |
-| `v1/pack-1.8.schema.json` | https://schema.certanix.eu/v1/pack-1.8.schema.json | `8225d03c0aedd6cd…` |
-| `v1/pack-1.9.schema.json` | https://schema.certanix.eu/v1/pack-1.9.schema.json | `65c66d992faf20b0…` |
-| `v1/parameter-coverage-map-1.0.schema.json` | https://schema.certanix.eu/v1/parameter-coverage-map-1.0.schema.json | `c1d62919040978ac…` |
-| `v1/self-evidence-1.0.schema.json` | https://schema.certanix.eu/v1/self-evidence-1.0.schema.json | `d3880e9d602ef8c4…` |
-| `v1/submission-record-1.0.schema.json` | https://schema.certanix.eu/v1/submission-record-1.0.schema.json | `9f42ff2ec59e0f2e…` |
+| `manifest/v1/device-manifest-1.1.schema.json` | https://schema.certanix.eu/manifest/v1/device-manifest-1.1.schema.json | `c198fd743c6368bb...` |
+| `manifest/v1/device-manifest.schema.json` | https://schema.certanix.eu/manifest/v1/device-manifest.schema.json | `93ffd1da02a9d917...` |
+| `references/ai-act-annex-iv.md` | https://schema.certanix.eu/references/ai-act-annex-iv.md | `a3a25ca9cb160071...` |
+| `references/regulation-clauses.html` | https://schema.certanix.eu/references/regulation-clauses.html | `3ba62f7c6cb812ee...` |
+| `references/regulation-clauses.md` | https://schema.certanix.eu/references/regulation-clauses.md | `c1e12037753c158a...` |
+| `v2/attestation-2.0.schema.json` | https://schema.certanix.eu/v2/attestation-2.0.schema.json | `904d7d736e7c1fd0...` |
+| `v2/audio-replay-trace-1.0.schema.json` | https://schema.certanix.eu/v2/audio-replay-trace-1.0.schema.json | `03474a492545a51b...` |
+| `v2/bom-record-2.0.schema.json` | https://schema.certanix.eu/v2/bom-record-2.0.schema.json | `817718b2ba18f759...` |
+| `v2/delta-refusal-2.0.schema.json` | https://schema.certanix.eu/v2/delta-refusal-2.0.schema.json | `8be4c86dd5233b80...` |
+| `v2/delta-report-2.0.schema.json` | https://schema.certanix.eu/v2/delta-report-2.0.schema.json | `0a63bd1f5b231e27...` |
+| `v2/embodied-trace-1.0.schema.json` | https://schema.certanix.eu/v2/embodied-trace-1.0.schema.json | `12257bed016b06be...` |
+| `v2/evidence-context.jsonld` | https://schema.certanix.eu/v2/evidence-context.jsonld | `08546f30f42a869e...` |
+| `v2/ldf-2.0.schema.json` | https://schema.certanix.eu/v2/ldf-2.0.schema.json | `494d135cd46956e2...` |
+| `v2/pack-2.0.schema.json` | https://schema.certanix.eu/v2/pack-2.0.schema.json | `adaa9cccd58e0bc6...` |
+| `v2/parameter-coverage-map-1.0.schema.json` | https://schema.certanix.eu/v2/parameter-coverage-map-1.0.schema.json | `b88945a2442488d3...` |
+| `v2/self-evidence-2.0.schema.json` | https://schema.certanix.eu/v2/self-evidence-2.0.schema.json | `1d8ea0231e006d5f...` |
+| `v2/submission-record-2.0.schema.json` | https://schema.certanix.eu/v2/submission-record-2.0.schema.json | `ba5685a934dc0050...` |
 
-Two more files sit at the root and are hosting, not schema. `CNAME` is what makes the site
-answer on `schema.certanix.eu` (the host named in every pack's signed bytes), and it is
-frozen for a stronger reason than any schema is: a schema path can be superseded, a
-hostname already inside signed bytes cannot. `.nojekyll` disables Jekyll so the tree is
-served verbatim; nothing here starts with an underscore today, and the file is here so
-that the day something does, a URI frozen in signed bytes does not begin returning 404.
+`CNAME` makes the site answer on `schema.certanix.eu`, the host named inside signed bytes.
+`.nojekyll` makes GitHub Pages serve the tree as it is.
 
 ---
-This tree is the published namespace referenced inside the signed bytes of Certanix
-evidence packs. Structural validity only: a document that satisfies a schema here is
-well-shaped, not signed, not verified, and not gate-admitted.
+Structural validity only: a document that satisfies a schema here is well-shaped, not
+signed, not verified, and not gate-admitted.

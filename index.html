@@ -32,31 +32,24 @@ td:last-child code,.lede code{overflow-wrap:anywhere;word-break:break-all}
 <body>
 <main>
 <h1>schema.certanix.eu</h1>
-<p class="lede">This host is the published namespace referenced inside the signed bytes of
-Certanix evidence packs. Every pack names <code>https://schema.certanix.eu/v1/evidence-context.jsonld</code> in the
-bytes its signature covers, and the files listed below are what this namespace serves.</p>
+<p class="lede">The published schemas of Certanix signed documents: one schema per signed
+type, at schema 2.0. A pack at 2.0 names <code>https://schema.certanix.eu/v2/evidence-context.jsonld</code>
+inside the bytes its signature covers.</p>
 
 <h2>A dead link here never means a signature failed</h2>
 <p>Verification is offline and does not dereference this host. A verifier recomputes a
-pack's canonical bytes and checks the signature against a public key, with no network.
-If a file here cannot be fetched, a vocabulary could not be fetched. That is a different
-failure from a signature that does not verify, and only the second one is about trust.</p>
+document's canonical bytes and checks the signature against a public key, with no network.</p>
 
 <h2>Published paths are write-once</h2>
-<p>Once a schema is published at a path, the bytes at that path never change. A correction
-is a new path, such as a new pack version or a whole new <code>/v2</code> prefix, with the
-old path left standing. The one exception is
-<a href="v1/evidence-context.jsonld"><code>v1/evidence-context.jsonld</code></a>, which is additive only:
-terms may be added, never removed and never redefined. Every digest is recorded at
-publication in <a href="CHANGELOG.md">CHANGELOG.md</a>, the immutability ledger.</p>
+<p>Once a file is published at a path in <code>v2/</code>, its bytes never change; a
+correction is a new path. The context
+<a href="v2/evidence-context.jsonld"><code>v2/evidence-context.jsonld</code></a> is additive only.</p>
 
-<h2>Notes</h2>
-<p><a href="notes/signature-curve-p256.html">Signature curve, revised</a>: pack schema 1.15
-describes the signature as ECDSA P-256, as the verifier enforces. The published pack schemas
-1.2 and 1.6 to 1.14 describe it as ECDSA-P384 and stay as published. Both Certanix signing
-keys are P-256. This note replaces the first one.</p>
-<p><a href="notes/signature-curve.html">Signature curve</a>: the first note, published on
-5 November 2026 and served as published.</p>
+<h2>Earlier schemas</h2>
+<p>The <code>v1/</code> tree left this site at release 1.0. Every byte of it remains in the
+<code>certanix-schemas</code> repository at the tags <code>v1-published-2026-09-07</code> and
+<code>v1-archive</code>, and every earlier digest stays in
+<a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
 
 <h2>What is served</h2>
 <div class="table">
@@ -65,43 +58,29 @@ keys are P-256. This note replaces the first one.</p>
 <tbody>
 <tr><td><a href="manifest/v1/device-manifest-1.1.schema.json"><code>manifest/v1/device-manifest-1.1.schema.json</code></a></td><td><code>c198fd743c6368bb4aef15c3a806a9c21ba59faa53aecf09919db64694aa6d39</code></td></tr>
 <tr><td><a href="manifest/v1/device-manifest.schema.json"><code>manifest/v1/device-manifest.schema.json</code></a></td><td><code>93ffd1da02a9d917caa5fab09fe50a80ea83b76579160e0f1a54a0ddb1747a26</code></td></tr>
-<tr><td><a href="notes/signature-curve-p256.html"><code>notes/signature-curve-p256.html</code></a></td><td><code>48d537c42d1190052f03b5d9e8f54b7d09fa0232cd279742e981f88ee9dd5cb0</code></td></tr>
-<tr><td><a href="notes/signature-curve-p256.md"><code>notes/signature-curve-p256.md</code></a></td><td><code>19c52e8cdcbd3a4175f0c4619b59301ccff9b1cee20cbf45702532cff0a47745</code></td></tr>
-<tr><td><a href="notes/signature-curve.html"><code>notes/signature-curve.html</code></a></td><td><code>8ab0505b37416248cf4c20546443c9ea306f00dd11f4fa7683bc2609a737f2e2</code></td></tr>
-<tr><td><a href="notes/signature-curve.md"><code>notes/signature-curve.md</code></a></td><td><code>dbd1b1431ea47dcdc2cbcb0dd12183f952abda165a024eea3470553f7352ee36</code></td></tr>
+<tr><td><a href="references/ai-act-annex-iv.md"><code>references/ai-act-annex-iv.md</code></a></td><td><code>a3a25ca9cb160071bbfe7bf147b6819302e89b72f7f0963748e566a51a189744</code></td></tr>
 <tr><td><a href="references/regulation-clauses.html"><code>references/regulation-clauses.html</code></a></td><td><code>3ba62f7c6cb812ee981e7b0823fb5a16eba73e606a3f6805a3efd4c7235ce8ae</code></td></tr>
 <tr><td><a href="references/regulation-clauses.md"><code>references/regulation-clauses.md</code></a></td><td><code>c1e12037753c158a29745ef15778bac0d547711c7d00feb675db63d5c09a7fb3</code></td></tr>
-<tr><td><a href="v1/attestation-1.0.schema.json"><code>v1/attestation-1.0.schema.json</code></a></td><td><code>08e9f9b3ec7a115422cf1ec19c07fdba7370dedb5e03ed5dfeb89d7ee77a6e84</code></td></tr>
-<tr><td><a href="v1/audio-replay-trace-1.0.schema.json"><code>v1/audio-replay-trace-1.0.schema.json</code></a></td><td><code>eee41ea62b90097f58dd7b8bbd27ae5c9ec824fc9372d28511202d31f2d6f2e0</code></td></tr>
-<tr><td><a href="v1/bom-record-1.0.schema.json"><code>v1/bom-record-1.0.schema.json</code></a></td><td><code>82e58bb7979baa3ffb106d13eee8a5d190e4d8db687db128adb5752b00027f6e</code></td></tr>
-<tr><td><a href="v1/delta-refusal-1.0.schema.json"><code>v1/delta-refusal-1.0.schema.json</code></a></td><td><code>4dcb66fdeb2006b6aeebd3a79f88c7d22f7a7a819bcecb934f8d6d6af92e4bc6</code></td></tr>
-<tr><td><a href="v1/delta-report-1.0.schema.json"><code>v1/delta-report-1.0.schema.json</code></a></td><td><code>9c7e5cf9aeb2eab3f9a004588e7075c435178b5a63472e1f248a0151886a8145</code></td></tr>
-<tr><td><a href="v1/embodied-trace-1.0.schema.json"><code>v1/embodied-trace-1.0.schema.json</code></a></td><td><code>0d8782076a67c8495a62c9a056c720da4d0adb78810d02bffdbe86e5f97d061e</code></td></tr>
-<tr><td><a href="v1/evidence-context.jsonld"><code>v1/evidence-context.jsonld</code></a></td><td><code>f945da28720fe1458c422c5f36cb42adaf16481b6259867c693cd6df15a72587</code></td></tr>
-<tr><td><a href="v1/pack-1.10.schema.json"><code>v1/pack-1.10.schema.json</code></a></td><td><code>047957f25548ea52789dd2b7b34dfeb601c9b090132b4776d414796149002c6a</code></td></tr>
-<tr><td><a href="v1/pack-1.11.schema.json"><code>v1/pack-1.11.schema.json</code></a></td><td><code>6f5a6343d6449607564a6ecfbadf9bc7927929ce80e6f7ab8ae267ac6d63baba</code></td></tr>
-<tr><td><a href="v1/pack-1.12.schema.json"><code>v1/pack-1.12.schema.json</code></a></td><td><code>06ef89887becb818f609784eb0405dd68163f3bb805833a6758065900ad8020f</code></td></tr>
-<tr><td><a href="v1/pack-1.13.schema.json"><code>v1/pack-1.13.schema.json</code></a></td><td><code>798f7bd852457400f1ba0ff8c1026c7754aeb7dbb42af2a1202ce5bf2e85042a</code></td></tr>
-<tr><td><a href="v1/pack-1.14.schema.json"><code>v1/pack-1.14.schema.json</code></a></td><td><code>2fe4ffe6e2a6a3c3ed77d40e0405de433301141c67109e33c7888ea781bf37e9</code></td></tr>
-<tr><td><a href="v1/pack-1.15.schema.json"><code>v1/pack-1.15.schema.json</code></a></td><td><code>8ef310c7b29fc53c8d1407cac2193d30af0ff9a8955885aa55a8fbd8e17f9c67</code></td></tr>
-<tr><td><a href="v1/pack-1.16.schema.json"><code>v1/pack-1.16.schema.json</code></a></td><td><code>e4667ada1623492bd41d828491791234e5feb19d639f96abfa9a1f1f53c2d10b</code></td></tr>
-<tr><td><a href="v1/pack-1.2.schema.json"><code>v1/pack-1.2.schema.json</code></a></td><td><code>b02315b9047eacd0988eb494cf630fa817a8d8acad57005784c91f85d9f40d22</code></td></tr>
-<tr><td><a href="v1/pack-1.6.schema.json"><code>v1/pack-1.6.schema.json</code></a></td><td><code>1fe2a64165dc70c2ae11a0c8df613016477ebb38679a624705c6843d8d0a7270</code></td></tr>
-<tr><td><a href="v1/pack-1.7.schema.json"><code>v1/pack-1.7.schema.json</code></a></td><td><code>02a027e3f9b876f6db8b658ae210790871466d607c08f7cb34545be5ed06fc45</code></td></tr>
-<tr><td><a href="v1/pack-1.8.schema.json"><code>v1/pack-1.8.schema.json</code></a></td><td><code>8225d03c0aedd6cdb850727014d97540457ca4313a3c48c7c9d4ba52cbff6b42</code></td></tr>
-<tr><td><a href="v1/pack-1.9.schema.json"><code>v1/pack-1.9.schema.json</code></a></td><td><code>65c66d992faf20b09656afbc9382189092c7457c0ef873d22bfbe5845fdb9397</code></td></tr>
-<tr><td><a href="v1/parameter-coverage-map-1.0.schema.json"><code>v1/parameter-coverage-map-1.0.schema.json</code></a></td><td><code>c1d62919040978ac58d7aaf3df29f2d11fe255400eadd037749ebd1c1a2bd291</code></td></tr>
-<tr><td><a href="v1/self-evidence-1.0.schema.json"><code>v1/self-evidence-1.0.schema.json</code></a></td><td><code>d3880e9d602ef8c4d56bc263242438b74518f5da47acbaa0eb21346485212be7</code></td></tr>
-<tr><td><a href="v1/submission-record-1.0.schema.json"><code>v1/submission-record-1.0.schema.json</code></a></td><td><code>9f42ff2ec59e0f2e4bee4460651de0e1f89d590ed6b44d3318e151974c0b25fd</code></td></tr>
+<tr><td><a href="v2/attestation-2.0.schema.json"><code>v2/attestation-2.0.schema.json</code></a></td><td><code>904d7d736e7c1fd079b352943f791007830359027735c20cd40d118397a46e01</code></td></tr>
+<tr><td><a href="v2/audio-replay-trace-1.0.schema.json"><code>v2/audio-replay-trace-1.0.schema.json</code></a></td><td><code>03474a492545a51b3f8a0416ebcd1d0a45cbe5d351c4c3c9b44be280176e7933</code></td></tr>
+<tr><td><a href="v2/bom-record-2.0.schema.json"><code>v2/bom-record-2.0.schema.json</code></a></td><td><code>817718b2ba18f7596f439eb38ff82e82cffb40e4cdae225f0f25bf9011080fea</code></td></tr>
+<tr><td><a href="v2/delta-refusal-2.0.schema.json"><code>v2/delta-refusal-2.0.schema.json</code></a></td><td><code>8be4c86dd5233b80ee125d5380ed8d2d78aa1758ef3dfed7f97c1b26fb73d7c0</code></td></tr>
+<tr><td><a href="v2/delta-report-2.0.schema.json"><code>v2/delta-report-2.0.schema.json</code></a></td><td><code>0a63bd1f5b231e2723a5090b2e2839f8901e6586108e498340b33c89bd377bf3</code></td></tr>
+<tr><td><a href="v2/embodied-trace-1.0.schema.json"><code>v2/embodied-trace-1.0.schema.json</code></a></td><td><code>12257bed016b06be1e076d3d0c9017db8bf5968ba236acc25959a00ff71098b0</code></td></tr>
+<tr><td><a href="v2/evidence-context.jsonld"><code>v2/evidence-context.jsonld</code></a></td><td><code>08546f30f42a869ef010b92e4581084909d637a14184c1b4fbfb7342e7c13d31</code></td></tr>
+<tr><td><a href="v2/ldf-2.0.schema.json"><code>v2/ldf-2.0.schema.json</code></a></td><td><code>494d135cd46956e2f95aeb674e2299bd5e661ecc392e4cdf1fb4dbcff75bafc0</code></td></tr>
+<tr><td><a href="v2/pack-2.0.schema.json"><code>v2/pack-2.0.schema.json</code></a></td><td><code>adaa9cccd58e0bc680363e3bdb06172b340571440be1f3965974e9d57896cb89</code></td></tr>
+<tr><td><a href="v2/parameter-coverage-map-1.0.schema.json"><code>v2/parameter-coverage-map-1.0.schema.json</code></a></td><td><code>b88945a2442488d3c140b31ac00472b1da90f0f94346539b2e567a4efb731501</code></td></tr>
+<tr><td><a href="v2/self-evidence-2.0.schema.json"><code>v2/self-evidence-2.0.schema.json</code></a></td><td><code>1d8ea0231e006d5feb18cf6e4136bb71a00ef3af390bbc548a0b87e36ebb5f0b</code></td></tr>
+<tr><td><a href="v2/submission-record-2.0.schema.json"><code>v2/submission-record-2.0.schema.json</code></a></td><td><code>ba5685a934dc005007d1dba24c749e41fd9821a6c74a05275e6c53ca771c7a12</code></td></tr>
 </tbody>
 </table>
 </div>
 
 <p class="note">Structural validity only: a document that satisfies a schema here is
 well-shaped, not signed, not verified, and not gate-admitted. This page,
-<a href="README.md">README.md</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> are documentation,
-generated by <code>tools/build_schemas_repo.py</code> and regenerated at each publication;
-the write-once rule applies to the schemas and the context, not to them.</p>
+<a href="README.md">README.md</a> and <a href="CHANGELOG.md">CHANGELOG.md</a> are generated by
+<code>tools/build_schemas_repo.py</code>.</p>
 </main>
 </body>
 </html>

@@ -528,7 +528,7 @@
       "type": "object"
     }
   },
-  "$id": "https://schema.certanix.eu/v1/audio-replay-trace-1.0.schema.json",
+  "$id": "https://schema.certanix.eu/v2/audio-replay-trace-1.0.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "description": "The replay trace of an audio pack (artefact type `audio-replay-trace`, format `certanix-audio-replay-trace/1`): every replayed episode with its parameters, the files it played by sha256, and the model's scores and MFCC features as exact float32 bytes; and a required `model_baseline` section stating the model's accuracy before any perturbation on BOTH test sets (Arm's own TESTING split and the official speech_commands_test_set_v0.02), each with its test set, archive sha256, N, accuracy and silence recall, with the dataset attribution and the model's source and licence. A COMPANION file, bound into a pack by its sha256, not a pack field: the pack schema does not move when this one does. FROZEN: a correction is a new version. Structural validity only.",
