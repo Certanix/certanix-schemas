@@ -31,6 +31,11 @@ of them remains in this repository: at the tag `v1-published-2026-09-07`, at the
 demonstrations were signed with ECDSA P-256 against those schemas; certanix-verify releases
 before 1.0.0 verify them and remain on PyPI.
 
+The device-manifest schemas in `manifest/v1/` stay served: a device manifest is not a
+signed type but the description of a vehicle that its maker writes and
+`certanix-manifest validate` checks, so it carries no signature and the change of
+signature at release 1.0 does not touch it.
+
 ## Offline verification does not fetch anything from here
 
 **A Certanix document verifies locally, with no network, and this repository is not on the

@@ -50,6 +50,10 @@ correction is a new path. The context
 <code>certanix-schemas</code> repository at the tags <code>v1-published-2026-09-07</code> and
 <code>v1-archive</code>, and every earlier digest stays in
 <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
+<p>The device-manifest schemas in <code>manifest/v1/</code> stay served: a device manifest is
+not a signed type but the description of a vehicle that its maker writes and
+<code>certanix-manifest validate</code> checks, so it carries no signature and the change of
+signature at release 1.0 does not touch it.</p>
 
 <h2>What is served</h2>
 <div class="table">
